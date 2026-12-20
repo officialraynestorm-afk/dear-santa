@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dear Santa: An Appeal</title>
+<meta name="claude:search" content="A funny interactive Dear Santa letter filed as an appeal instead of a wishlist. Tick off the evidence, set off a smoke alarm over the cookies, vote on a naughty or nice verdict, and confess what cost you the Nice List. Looks like a festive paper letter with falling snow.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#7a1420;--bg2:#4d0b14;--paper:#fffaf0;--ink:#2b1a14;--red:#c1121f;--green:#1f6f43;--gold:#c9962b;--line:#e8dcc4;--shadow:rgba(0,0,0,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2a1f1c;--ink:#f7ecd9;--line:#4a3a33;--bg:#3a0a11;--bg2:#1f0509}}
+:root[data-theme="dark"]{--paper:#2a1f1c;--ink:#f7ecd9;--line:#4a3a33;--bg:#3a0a11;--bg2:#1f0509}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2)) fixed;background-color:var(--bg2);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:22px 14px 60px}
+.paper{background:var(--paper);border-radius:6px;padding:26px 22px;box-shadow:0 14px 40px var(--shadow);border-top:8px solid var(--red);position:relative}
+.stamp{position:absolute;top:14px;right:14px;border:3px double var(--red);color:var(--red);font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;transform:rotate(8deg);opacity:.85;text-align:center}
+h1{font-size:15px;font:600 13px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.hand{font-size:22px;margin:0 0 12px}
+p{margin:0 0 14px}
+h2{font:700 12px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:26px 0 10px;border-bottom:2px dashed var(--line);padding-bottom:6px}
+.ev{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:background .2s}
+.ev:hover{background:rgba(201,150,43,.12)}
+.ev input{margin-top:5px;width:20px;height:20px;accent-color:var(--red);flex:none}
+.ev .q{flex:1}
+.ev .r{display:none;margin-top:6px;font:italic 14px Georgia,serif;color:var(--green)}
+.ev.on .r{display:block}
+.ev.on .q b{text-decoration:line-through;text-decoration-color:var(--red)}
+.meter{font:600 13px system-ui,sans-serif;margin:12px 0 4px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s}
+.note{font:13px system-ui,sans-serif;opacity:.8;margin-top:6px;min-height:20px}
+button{font:600 15px system-ui,sans-serif;cursor:pointer;border:0;border-radius:10px;padding:12px 16px;background:var(--red);color:#fff;transition:transform .1s}
+button:active{transform:scale(.96)}
+button.alt{background:var(--green)}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.cookie{text-align:center;padding:14px;border:2px dashed var(--gold);border-radius:10px}
+.cookie .big{font-size:54px;line-height:1;display:inline-block}
+.shake{animation:shake .4s infinite}
+@keyframes shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#alarm{display:none;margin-top:10px;font:700 18px system-ui,sans-serif;color:var(--red);animation:flash .5s infinite}
+@keyframes flash{50%{opacity:.25}}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:12px;position:relative;overflow:hidden}
+.opt b{color:var(--red)}
+.opt .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(193,18,31,.14);transition:width .5s}
+.opt span{position:relative}
+.opt.sel{border-color:var(--red)}
+.opt .pct{float:right;font-weight:700}
+textarea{width:100%;min-height:80px;border:2px solid var(--line);border-radius:10px;padding:10px;font:16px Georgia,serif;background:var(--paper);color:var(--ink);resize:vertical}
+#conf{display:none;margin-top:12px;border:2px solid var(--gold);border-radius:10px;padding:12px;background:rgba(201,150,43,.12)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sig{margin-top:26px;font-size:20px}
+.ps{margin-top:22px;padding-top:14px;border-top:2px dashed var(--line)}
+.mat{display:inline-block;margin-top:6px}
+#sock{display:none;margin-top:10px;font:600 14px system-ui,sans-serif;color:var(--green)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font:600 14px system-ui,sans-serif;z-index:9;transition:transform .3s;max-width:90%}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+<div class="paper">
+<div class="stamp">Appeal<br>Pending</div>
+<h1>North Pole · Office of Review</h1>
+<p class="hand"><b>Dear Santa,</b></p>
+<p>First of all, I’m filing this as an <b>appeal</b>, not a wishlist. Whoever audited my 2026 file clearly missed some key context.</p>
+
+<h2>Exhibit A: The Evidence</h2>
+<p style="font:14px system-ui,sans-serif;opacity:.8">Tap each charge to enter my defense into the record.</p>
+
+<label class="ev"><input type="checkbox"><div class="q">Did I leave <b>47 tabs open</b> for nine months as an “emotional support system”?<div class="r">Allegedly. Tab 31 is a recipe I will absolutely make someday.</div></div></label>
+<label class="ev"><input type="checkbox"><div class="q">Did I say <b>“no worries at all!”</b> while actively having worries?<div class="r">Repeatedly. It’s called customer service, your honor.</div></div></label>
+<label class="ev"><input type="checkbox"><div class="q">Did I swear I’d <b>go to sleep early</b> at 11 PM and still end up deep in a bizarre rabbit hole at 3:14 AM?<div class="r">That’s between me and my screen time report. (Learned a lot about eels though.)</div></div></label>
+<label class="ev"><input type="checkbox"><div class="q">Did I still <b>tip well, hold the door, and resist</b> sending at least two people the paragraph they earned?<div class="r"><b>YES.</b> Give me my points.</div></div></label>
+
+<div class="meter" id="mt">Defense strength: 0%</div>
+<div class="bar"><i id="bf"></i></div>
+<div class="note" id="nt">The jury is still putting on its sweater.</div>
+
+<h2>Exhibit B: The Cookies</h2>
+<p>About the cookies: you’re getting <b>store-bought</b> this year because if I preheat the oven, we’re both finding out whether the smoke alarm works. Consider the milk a peace offering.</p>
+<div class="cookie">
+<div class="big" id="ck">🍪</div>
+<div style="margin:8px 0 10px;font:14px system-ui,sans-serif">Want to see my baking skills in action?</div>
+<button id="pre">Preheat the oven 🔥</button>
+<div id="alarm">🚨 BEEP BEEP BEEP 🚨<br><span style="font-size:13px">Store-bought it is.</span></div>
+</div>
+
+<h2>The Ruling</h2>
+<p>Since you’re short on time, I’m letting <b>X</b> decide my verdict. Cast your vote, jury of strangers:</p>
+<div class="opts" id="opts">
+<button class="opt" data-i="0"><div class="fill"></div><span><b>A) Nice List</b> — the good socks and a magically cleared inbox <span class="pct"></span></span></button>
+<button class="opt" data-i="1"><div class="fill"></div><span><b>B) Probation</b> — a moderately useful gift card and a strongly worded sticky note <span class="pct"></span></span></button>
+<button class="opt" data-i="2"><div class="fill"></div><span><b>C) Naughty List</b> — lump of coal (fine, I’ll flip it on Facebook Marketplace) <span class="pct"></span></span></button>
+</div>
+<div id="sock">🧦 Verdict recorded. Santa has been notified (he’s on his third coffee).</div>
+<div class="row"><button class="alt" id="xbtn">Post the poll on X</button></div>
+
+<h2>Bonus Round</h2>
+<p><b>Drop the one thing that definitely cost you the Nice List this year</b> so I’m not standing in front of this tribunal alone.</p>
+<textarea id="cf" placeholder="I once replied-all to…"></textarea>
+<div class="row"><button id="cfb">Confess 🤫</button><button class="ghost" id="cfc">Copy my confession</button></div>
+<div id="conf"></div>
+
+<p class="sig">Sincerely,<br><b>Definitely Not the Problem (Mostly)</b></p>
+
+<div class="ps"><b>P.S.</b> If you’re coming down the chimney, wipe your feet. I vacuumed in October.
+<div><button class="ghost mat" id="mat">🧽 Offer the welcome mat</button></div>
+<div id="matmsg" style="display:none;margin-top:8px;font:600 14px system-ui,sans-serif;color:var(--green)">Boots wiped. Reindeer hooves are still under review.</div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var evs=document.querySelectorAll('.ev'),bf=document.getElementById('bf'),mt=document.getElementById('mt'),nt=document.getElementById('nt');
+var notes=['The jury is still putting on its sweater.','A promising start. One elf nodded.','Santa is squinting at the file.','Rudolph just whispered “objection overruled.”','Case closed. Please send socks.'];
+function upd(){var n=document.querySelectorAll('.ev input:checked').length;evs.forEach(function(e){e.classList.toggle('on',e.querySelector('input').checked)});var p=n*25;bf.style.width=p+'%';mt.textContent='Defense strength: '+p+'%';nt.textContent=notes[n]}
+evs.forEach(function(e){e.querySelector('input').addEventListener('change',upd)});
+
+var ac=null;
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime;for(var i=0;i<4;i++){var o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=3100;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start(t+i*.4);o.stop(t+i*.4+.22)}}catch(e){}}
+var ck=document.getElementById('ck'),al=document.getElementById('alarm');
+document.getElementById('pre').addEventListener('click',function(){ck.textContent='🔥';ck.classList.add('shake');al.style.display='block';beep();setTimeout(function(){ck.classList.remove('shake');ck.textContent='🛒';},2200)});
+
+var votes=[0,0,0],voted=-1,opts=document.querySelectorAll('.opt');
+function paint(){var tot=votes[0]+votes[1]+votes[2];opts.forEach(function(o,i){var p=tot?Math.round(votes[i]/tot*100):0;o.querySelector('.fill').style.width=p+'%';o.querySelector('.pct').textContent=tot?p+'%':'';o.classList.toggle('sel',voted===i)})}
+opts.forEach(function(o){o.addEventListener('click',function(){var i=+o.dataset.i;if(voted>-1)votes[voted]--;votes[i]++;voted=i;paint();document.getElementById('sock').style.display='block';toast(['Nice List! Socks incoming.','Probation. Sticky note drafted.','Coal. Marketplace listing: “gently judged.”'][i])})});
+document.getElementById('xbtn').addEventListener('click',function(){var t='I’m appealing my 2026 Naughty/Nice ruling and letting you decide. A) Nice List: good socks + a magically cleared inbox. B) Probation: gift card + strongly worded sticky note. C) Naughty List: lump of coal. Reply with A, B, or C. And tell me the one thing that cost YOU the Nice List.';window.open('https://x.com/intent/post?text='+encodeURIComponent(t),'_blank')});
+
+var cf=document.getElementById('cf'),cd=document.getElementById('conf');
+document.getElementById('cfb').addEventListener('click',function(){var v=cf.value.trim();if(!v){toast('Santa can’t file a blank confession.');return}
+var s=document.createElement('div');s.textContent='';cd.style.display='block';cd.innerHTML='';var a=document.createElement('b');a.textContent='📜 Entered into the record:';var q=document.createElement('div');q.textContent='“'+v+'”';q.style.margin='6px 0';var r=document.createElement('i');var rs=['Santa has stopped chewing.','An elf gasped, audibly.','Honestly? Same.','Mrs. Claus is typing…'];r.textContent=rs[Math.floor(Math.random()*rs.length)];cd.appendChild(a);cd.appendChild(q);cd.appendChild(r)});
+document.getElementById('cfc').addEventListener('click',function(){var v=cf.value.trim();if(!v){toast('Write your confession first.');return}
+var t='The one thing that cost me the Nice List: '+v;try{navigator.clipboard.writeText(t).then(function(){toast('Copied. Go share your shame.')},function(){toast('Copy blocked. Select and copy it by hand.')})}catch(e){toast('Copy blocked. Select and copy it by hand.')}});
+
+document.getElementById('mat').addEventListener('click',function(){document.getElementById('matmsg').style.display='block'});
+
+var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
+
+var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,fl=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<60;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.8,s:Math.random()*.8+.3,d:Math.random()*6});
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';fl.forEach(function(f){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()});if(!reduce)requestAnimationFrame(draw)}
+draw();
+})();
+</script>
+</body>
+</html>
